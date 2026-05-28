@@ -1,15 +1,22 @@
+import React from "react";
 import { ProductType } from "@/lib/product-v2/product";
-import React, { use } from "react";
 import { fetchDetail } from "../../@products/products/(..)products/[uuid]/page";
 import ProductDetailComponent from "@/components/products/ProductDetailComponent";
 
-export default async function ProductDetailPage({
-  params,
-}: {
+interface DetailPageProps {
   params: Promise<{ uuid: string }>;
-}) {
-  const { uuid } = await params;
-  const data: ProductType = await fetchDetail(uuid);
+}
 
-  return <ProductDetailComponent data={data} />;
+export default async function ItemDetailLoader({ params }: DetailPageProps) {
+  // Resolve the incoming route parameters
+  const resolvedParams = await params;
+  
+  // Pull the unique identifier and fetch target payload
+  const productPayload: ProductType = await fetchDetail(resolvedParams.uuid);
+
+  return (
+    <div className="animate-fade-in">
+      <ProductDetailComponent data={productPayload} />
+    </div>
+  );
 }

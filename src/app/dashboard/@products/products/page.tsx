@@ -6,34 +6,7 @@ import Link from "next/link";
 import React, { Suspense, use } from "react";
 import useSWR from "swr";
 
-// // async function to getProductPage
-// async function getProducts() {
-//   try {
-//     const res = await fetch(`http://localhost:3000/api/product`, {
-//       cache: "no-store",
-//     });
-//     const data = await res?.json();
-//     console.log("Data from /dashboard/products", data);
-//     return data;
-//   } catch (error) {
-//     throw new Error("Failed to fetching data from /dashboard/products");
-//   }
-// }
 
-// // create fetcher
-// const fetcher = async (url: string) =>
-//   async function getProducts() {
-//     try {
-//       const res = await fetch(url, {
-//         cache: "force-cache",
-//       });
-//       const data = await res?.json();
-//       console.log("Data from /dashboard/products", data);
-//       return data;
-//     } catch (error) {
-//       throw new Error("Failed to fetching data from /dashboard/products");
-//     }
-//   };
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 export default function ProductPageRoute() {
