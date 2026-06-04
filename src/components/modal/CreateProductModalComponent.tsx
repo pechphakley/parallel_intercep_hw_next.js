@@ -1,102 +1,62 @@
 "use client";
 
-import React, { useState, FormEvent } from "react";
 import {
   Button,
+  Checkbox,
   Label,
   Modal,
   ModalBody,
   ModalHeader,
   TextInput,
 } from "flowbite-react";
+import { useState } from "react";
 
 export function CreateProductModalComponent() {
-  // 1. Changed initial modal state to false (standard UX)
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  
-  // 2. Bound states to proper variables instead of 'email'
-  const [productTitle, setProductTitle] = useState<string>("");
-  const [productDetails, setProductDetails] = useState<string>("");
+  const [openModal, setOpenModal] = useState(true);
+  const [email, setEmail] = useState("");
 
-  // 3. Consolidated reset handler
-  const handleResetAndClose = () => {
-    setProductTitle("");
-    setProductDetails("");
-    setIsOpen(false);
-  };
-
-  // 4. Added actual form submission logic
-  const handleFormSubmission = (e: FormEvent) => {
-    e.preventDefault();
-    
-    // Your submission payload logic lives here
-    console.log("Submitting data:", { name: productTitle, description: productDetails });
-    
-    handleResetAndClose();
-  };
+  function onCloseModal() {
+    setOpenModal(false);
+    setEmail("");
+  }
 
   return (
     <>
-      <Button 
-        color="dark" 
-        onClick={() => setIsOpen(true)}
-        className="font-medium shadow-xs"
-      >
-        New Product
-      </Button>
-
-      <Modal 
-        show={isOpen} 
-        size="md" 
-        onClose={handleResetAndClose} 
-        popup
-      >
+      <Button onClick={() => setOpenModal(true)}>Toggle modal</Button>
+      <Modal show={openModal} size="md" onClose={onCloseModal} popup>
         <ModalHeader />
         <ModalBody>
-          {/* Wrap inside a semantic form element */}
-          <form onSubmit={handleFormSubmission} className="flex flex-col gap-5">
-            <header className="text-center">
-              <h3 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-white">
-                Add Inventory Item
-              </h3>
-              <p className="text-xs text-zinc-400 mt-1">Fill out the product information below.</p>
-            </header>
-
-            {/* Product Name Field */}
-            <div className="space-y-1.5">
-              <Label htmlFor="product-name-input" className="text-xs font-semibold text-zinc-600">
-                Product Title
-              </Label>
+          <div className="space-y-6">
+            <h3 className="text-xl font-medium text-gray-900 text-center dark:text-white">
+              Create Product
+            </h3>
+            <div>
+              <div className="mb-2 block">
+                <Label htmlFor="name">Product Name</Label>
+              </div>
               <TextInput
-                id="product-name-input"
-                placeholder="e.g. Wireless Mouse"
-                value={productTitle}
-                onChange={(e) => setProductTitle(e.target.value)}
+                id="email"
+                placeholder="Product Name"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 required
               />
             </div>
-
-            {/* Product Description Field */}
-            <div className="space-y-1.5">
-              <Label htmlFor="product-desc-input" className="text-xs font-semibold text-zinc-600">
-                Product Description
-              </Label>
+            <div>
+              <div className="mb-2 block">
+                <Label htmlFor="description">Product Desscription</Label>
+              </div>
               <TextInput
-                id="product-desc-input"
-                placeholder="Brief details about the item..."
-                value={productDetails}
-                onChange={(e) => setProductDetails(e.target.value)}
+                placeholder="Product Description"
+                id="description"
+                type="text"
                 required
               />
             </div>
-
-            {/* Actions Area */}
-            <footer className="pt-2">
-              <Button type="submit" color="blue" className="w-full">
-                Save Product
-              </Button>
-            </footer>
-          </form>
+            <div className="w-full">
+              <Button>Create Product</Button>
+            </div>
+          </div>
         </ModalBody>
       </Modal>
     </>

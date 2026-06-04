@@ -6,8 +6,6 @@ export default function ProductPage() {
     <div className="flex gap-5">
       <Link href={"/dashboard/create"}>Create Product</Link>
       <Link href={"/dashboard/edit"}>Edit Product</Link>
-
-
     </div>
   );
 }

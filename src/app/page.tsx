@@ -1,21 +1,14 @@
+import Image from "next/image";
+
 import Link from "next/link";
 
-const HomePage = () => {
+export default function Home() {
   return (
-    <main className="w-screen min-h-dvh flex items-center justify-center bg-neutral-50 p-6">
-      <section className="max-w-5xl w-full text-center space-y-6">
-        <h1 className="text-5xl font-extralight tracking-tight text-neutral-900">
-          All Products
-        </h1>
-        <Link 
-          href="/dashboard" 
-          className="inline-block text-blue-600 hover:underline font-medium"
-        >
-          View Dashboard
-        </Link>
-      </section>
-    </main>
+    <div className="min-h-screen  py-10">
+      <div className="w-full container mx-auto px-4">
+        <h1 className="text-4xl font-light text-center py-5">All Products</h1>
+        <Link href={"/dashboard"}>Go to dashbaord</Link>
+      </div>
+    </div>
   );
-};
-
-export default HomePage;
+}
